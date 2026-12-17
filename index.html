@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0b14" />
+  <title>Nuestro álbum</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nuestro álbum" />
+
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Feliz aniversario corazon</h1>
+    <p class="sub">fotos de lo que vivimos, y escritos sobre como se sintio.</p>
+  </header>
+
+  <nav class="main-nav" aria-label="Secciones">
+    <button data-tab="fotos" class="nav-card active" type="button">
+      <span class="nav-emoji" aria-hidden="true">📸</span>
+      <span class="nav-title">Nuestro calendario de fotos</span>
+    </button>
+    <button data-tab="poemas" class="nav-card" type="button">
+      <span class="nav-emoji" aria-hidden="true">✍️</span>
+      <span class="nav-title">Todo lo que te escribí</span>
+    </button>
+  </nav>
+
+  <main id="app"></main>
+
+  <!-- Visor de fotos normalizado -->
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <button class="lb-close" aria-label="Cerrar" type="button">×</button>
+    <button class="lb-prev" aria-label="Anterior" type="button">‹</button>
+    <div class="lb-stage">
+      <img id="lb-img" alt="" />
+    </div>
+    <button class="lb-next" aria-label="Siguiente" type="button">›</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+
+  <!-- Visor de poemas (sin cambios) -->
+  <div id="poem-viewer" class="poem-viewer" aria-hidden="true">
+    <div class="poem-viewer-bar">
+      <button id="poem-back" class="poem-back" type="button" aria-label="Volver a los poemas">
+        <span aria-hidden="true">←</span> Volver
+      </button>
+    </div>
+    <article class="poem-reader" role="dialog" aria-modal="true" aria-labelledby="poem-title">
+      <div class="poem-reader-head">
+        <h2 id="poem-title"></h2>
+        <div id="poem-date" class="date"></div>
+        <div id="poem-note" class="poem-note hidden"></div>
+      </div>
+      <p id="poem-text" class="poem-text"></p>
+    </article>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
