@@ -1,5 +1,5 @@
 const CACHE = 'album-v3';
-
+//coment
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
